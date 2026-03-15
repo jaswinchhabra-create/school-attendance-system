@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Navy + Gold premium academic palette */
+    --background: 0.98 0.005 248;
+    --foreground: 0.18 0.04 254;
+
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.04 254;
+
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.04 254;
+
+    /* Deep navy primary */
+    --primary: 0.22 0.07 254;
+    --primary-foreground: 0.99 0 0;
+
+    --secondary: 0.94 0.02 248;
+    --secondary-foreground: 0.22 0.07 254;
+
+    --muted: 0.95 0.015 248;
+    --muted-foreground: 0.52 0.04 248;
+
+    /* Gold accent */
+    --accent: 0.72 0.14 80;
+    --accent-foreground: 0.15 0.05 254;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.90 0.02 248;
+    --input: 0.90 0.02 248;
+    --ring: 0.22 0.07 254;
+
+    --chart-1: 0.55 0.18 254;
+    --chart-2: 0.60 0.14 160;
+    --chart-3: 0.72 0.14 80;
+    --chart-4: 0.60 0.2 30;
+    --chart-5: 0.60 0.18 300;
+
+    /* Header/sidebar: deep navy */
+    --sidebar: 0.18 0.07 254;
+    --sidebar-foreground: 0.97 0.01 240;
+    --sidebar-primary: 0.72 0.14 80;
+    --sidebar-primary-foreground: 0.15 0.05 254;
+    --sidebar-accent: 0.26 0.08 254;
+    --sidebar-accent-foreground: 0.97 0.01 240;
+    --sidebar-border: 0.28 0.07 254;
+    --sidebar-ring: 0.72 0.14 80;
+
+    /* Gold token for direct use */
+    --gold: 0.72 0.14 80;
+    --gold-light: 0.88 0.10 80;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+}
+
+@layer components {
+  .srl-header {
+    background: oklch(var(--sidebar));
+    color: oklch(var(--sidebar-foreground));
+    box-shadow: 0 2px 16px 0 rgba(15, 32, 68, 0.25);
+  }
+
+  .srl-gold-accent {
+    color: oklch(var(--gold));
+  }
+
+  .srl-badge-principal {
+    background: oklch(var(--gold) / 0.2);
+    color: oklch(var(--gold));
+    border: 1px solid oklch(var(--gold) / 0.4);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  .srl-badge-teacher {
+    background: oklch(0.97 0.01 240 / 0.15);
+    color: oklch(0.97 0.01 240);
+    border: 1px solid oklch(0.97 0.01 240 / 0.3);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  .bottom-nav-item {
+    @apply flex-1 flex flex-col items-center py-2 gap-0.5 text-xs transition-colors min-h-[56px] justify-center;
+  }
+
+  .bottom-nav-item.active {
+    color: oklch(var(--gold));
+  }
+
+  .bottom-nav-item.inactive {
+    color: oklch(var(--sidebar-foreground) / 0.55);
+  }
+}
